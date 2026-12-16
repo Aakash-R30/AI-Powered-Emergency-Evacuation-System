@@ -1,0 +1,81 @@
+{
+  "experimental_notice": "Models are trained on synthetic simulation data for experimental hazard risk estimation. Predictions must not be treated as validated physical disaster forecasts.",
+  "dataset_samples": 3600,
+  "train_samples": 2808,
+  "test_samples": 792,
+  "labels": [
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ],
+  "models": {
+    "random_forest": {
+      "accuracy": 0.8295,
+      "precision": 0.8249,
+      "recall": 0.8295,
+      "f1_score": 0.8211,
+      "confusion_matrix": [
+        [
+          430,
+          37,
+          0,
+          0
+        ],
+        [
+          66,
+          215,
+          1,
+          0
+        ],
+        [
+          0,
+          27,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          1
+        ]
+      ],
+      "artifact": "random_forest_risk_model.joblib"
+    },
+    "gradient_boosting": {
+      "accuracy": 0.8409,
+      "precision": 0.837,
+      "recall": 0.8409,
+      "f1_score": 0.8384,
+      "confusion_matrix": [
+        [
+          425,
+          42,
+          0,
+          0
+        ],
+        [
+          54,
+          220,
+          6,
+          2
+        ],
+        [
+          0,
+          18,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          1
+        ]
+      ],
+      "artifact": "gradient_boosting_risk_model.joblib"
+    }
+  },
+  "best_model": "gradient_boosting"
+}
