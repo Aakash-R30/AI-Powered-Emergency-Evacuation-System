@@ -6,6 +6,18 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.5-F7931E?logo=scikitlearn&logoColor=white)
 ![Tests](https://img.shields.io/badge/Tests-Pytest%20%26%20Vitest-22c55e)
+![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel%20%2B%20Render-000000?logo=vercel)
+
+---
+
+## Live Demo
+
+- **Live Web App:** https://frontend-three-lime-metkrsuglq.vercel.app
+- **Live Backend API (Swagger UI):** https://ai-emergency-evacuation-api.onrender.com/docs
+- **Demo Admin:** `admin@evacuation.ai` / `Admin@123`
+- **Demo Coordinator:** `coordinator@evacuation.ai` / `Coord@123`
+
+> *(Note: The backend is hosted on Render's free tier and sleeps after 15 minutes of inactivity; the first request after idle may take 30–50 seconds to wake up.)*
 
 ---
 
