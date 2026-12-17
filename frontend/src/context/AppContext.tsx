@@ -86,8 +86,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     if (!selectedBuildingId) return;
-    const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-    const wsUrl = `${proto}://${window.location.host}/ws/${selectedBuildingId}`;
+    const apiUrl = import.meta.env.VITE_API_URL as string | undefined;
+    let wsUrl: string;
+    if (apiUrl) {
+      const parsed = new URL(apiUrl);
+      const wsProto = parsed.protocol === 'https:' ? 'wss:' : 'ws:';
+      wsUrl = `${wsProto}//${parsed.host}/ws/${selectedBuildingId}`;
+    } else {
+      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      wsUrl = `${proto}//${window.location.host}/ws/${selectedBuildingId}`;
+    }
     let closed = false;
     try {
       const ws = new WebSocket(wsUrl);

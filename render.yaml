@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ai-emergency-evacuation-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt && python ../ml/training/train_risk_models.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./evacuation.db
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ML_MODELS_DIR
+        value: ../ml/models
